@@ -239,6 +239,47 @@ ul { list-style: none; }
   object-position: center;
 }
 
+
+/* ============================================================
+   HERO VIDEO — Éco-conception des médias
+   Jour 2 brief : autoplay off · poster · preload=metadata
+   formats multiples · accessibilité · pas de CLS
+   ============================================================ */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  /* Pas de décalage de mise en page — dimensions explicites via inset */
+}
+
+/* Bouton play natif visible et accessible */
+.hero-video::-webkit-media-controls {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.hero-video:hover::-webkit-media-controls,
+.hero-video:focus::-webkit-media-controls {
+  opacity: 1;
+}
+
+/* Sur mobile — vidéo en dessous du texte, ratio 16/9 */
+@media (max-width: 900px) {
+  .hero-right {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+  .hero-video {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
 /* ============================================================
    SEARCH BAR
    ============================================================ */
