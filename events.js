@@ -1,5 +1,5 @@
 /* ============================================================
-   events.js — VilleNova · Connexion API OpenAgenda
+   events.js — Villa Nova · Connexion API OpenAgenda
    WCAG 2.1 AA — aria-live · aria-busy · aria-pressed · focus
    ============================================================
    Remplacer avant utilisation :

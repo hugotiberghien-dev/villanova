@@ -1,5 +1,5 @@
 /* ============================================================
-   event-detail.js — VilleNova · Fiche détaillée d'un événement
+   event-detail.js — Villa Nova · Fiche détaillée d'un événement
    ============================================================
    Récupère l'UID depuis l'URL (?uid=12345678)
    et charge les données complètes de l'événement depuis l'API.
@@ -56,7 +56,7 @@ function renderEventDetail(event) {
   const timeLabel   = firstTiming ? formatTime(firstTiming.begin, firstTiming.end) : '';
 
   // ── Mise à jour du <title> de la page ─────────────────────
-  document.title = `${title} · VilleNova`;
+  document.title = `${title} · Villa Nova`;
 
   // ── Meta description dynamique ─────────────────────────────
   let metaDesc = document.querySelector('meta[name="description"]');
