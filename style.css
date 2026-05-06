@@ -168,27 +168,24 @@ ul { list-style: none; }
 
 .nav-cta { margin-left: 24px; }
 
+
 /* ============================================================
-   HERO — Cultuurfonds Almere style
+   HERO — Layout 50/50 · Texte gauche · Vidéo droite
    ============================================================ */
 .hero {
-  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 92vh;
+  min-height: 88vh;
   overflow: hidden;
 }
 
-/* LEFT PANEL — warm off-white */
+/* ── Panel gauche — fond beige chaud ──────────────────────── */
 .hero-left {
   background: #FDF0EC;
-  padding-bottom: 80px; /* espace pour la search bar flottante */
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 100px 60px 100px 80px;
-  position: relative;
-  z-index: 1;
+  padding: 80px 60px 80px 80px;
 }
 
 .hero-tag {
@@ -196,55 +193,42 @@ ul { list-style: none; }
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #1A1A1A; /* WCAG : rouge interdit à 11px (3.51:1) → noir 15.7:1 ✓ */
-  margin-bottom: 28px;
+  color: #1A1A1A;
+  margin-bottom: 20px;
 }
 
 .hero-title {
-  font-family: 'Lora', Georgia, serif; /* charte v1.1 — éditorial */
-  font-size: clamp(40px, 6vw, 80px);
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(36px, 4vw, 64px);
   font-weight: 700;
-  color: #E8402A; /* rouge marque — grand texte ≥40px, AA ✓ */
+  color: #E8402A;
   line-height: 1.1;
   letter-spacing: -1px;
+  margin-bottom: 20px;
 }
 
 .hero-sub {
   font-size: 16px;
-  color: #4B5563; /* corps de texte — 6.1:1 ✓ */
+  color: #4B5563;
   max-width: 380px;
   line-height: 1.7;
-  margin-top: 24px;
+  margin-bottom: 40px;
 }
 
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 32px;
-  margin-top: 48px;
+  gap: 28px;
+  flex-wrap: wrap;
 }
 
-/* RIGHT PANEL — photo flush to edge */
+/* ── Panel droit — vidéo ──────────────────────────────────── */
 .hero-right {
   position: relative;
   overflow: hidden;
+  background: #1A1A1A;
 }
 
-.hero-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-
-/* ============================================================
-   HERO VIDEO — Éco-conception des médias
-   Jour 2 brief : autoplay off · poster · preload=metadata
-   formats multiples · accessibilité · pas de CLS
-   ============================================================ */
 .hero-video {
   position: absolute;
   inset: 0;
@@ -252,32 +236,61 @@ ul { list-style: none; }
   height: 100%;
   object-fit: cover;
   object-position: center;
-  /* Pas de décalage de mise en page — dimensions explicites via inset */
+  display: block;
 }
 
-/* Bouton play natif visible et accessible */
-.hero-video::-webkit-media-controls {
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.hero-video:hover::-webkit-media-controls,
-.hero-video:focus::-webkit-media-controls {
-  opacity: 1;
-}
 
-/* Sur mobile — vidéo en dessous du texte, ratio 16/9 */
+/* ── Bouton play/pause — panel gauche ─────────────────────── */
+.hero-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1.5px solid #1A1A1A;
+  color: #1A1A1A;
+  padding: 10px 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background 0.15s, color 0.15s;
+}
+.hero-play-btn:hover {
+  background: #1A1A1A;
+  color: #ffffff;
+}
+.hero-play-btn:focus-visible {
+  outline: 3px solid #1A1A1A;
+  outline-offset: 3px;
+}
+.play-icon { font-size: 10px; }
+/* ── Responsive ───────────────────────────────────────────── */
 @media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .hero-left {
+    padding: 60px 40px;
+    order: 2;
+  }
   .hero-right {
-    position: relative;
+    order: 1;
     aspect-ratio: 16 / 9;
-    height: auto;
+    position: relative;
   }
   .hero-video {
-    position: static;
+    position: absolute;
     width: 100%;
     height: 100%;
-    object-fit: cover;
   }
+}
+
+@media (max-width: 600px) {
+  .hero-left { padding: 48px 24px; }
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 16px; }
 }
 
 /* ============================================================
@@ -624,22 +637,9 @@ ul { list-style: none; }
     grid-template-columns: 1fr;
     min-height: auto;
   }
-  .hero-left {
-    padding: 80px 40px;
-    order: 2;
-  }
-  .hero-right {
-    order: 1;
-    aspect-ratio: 16/9;
-    position: relative;
-    height: auto;
-  }
-  .hero-img {
-    position: static;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+  
+  
+  
 
   .events-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -658,9 +658,7 @@ ul { list-style: none; }
   .nav-cta { display: none; }
   .container { padding-inline: 20px; }
 
-  .hero-left {
-    padding: 60px 24px;
-  }
+  
 
   .search-form {
     flex-direction: column;

@@ -29,36 +29,45 @@
   <main>
 
     <!-- HERO 50/50 -->
-    <section class="hero">
-      <div class="hero-left">
-        <p class="hero-tag">Votre agenda culturel local</p>
-        <h1 class="hero-title">La culture<br />à portée<br />de clic.</h1>
-        <p class="hero-sub">Concerts, expos, théâtre, cinéma — tous les événements de Villa Nova réunis en un seul endroit.</p>
-        <div class="hero-actions">
-          <a href="#evenements" class="btn btn-primary">Explorer l'agenda</a>
-          <a href="#" class="btn btn-ghost"><span class="btn-play" aria-hidden="true">▶</span> Découvrir les lieux</a>
-        </div>
-      </div>
-      <div class="hero-right" aria-hidden="true">
-        <picture>
-          <source
-            srcset="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=75&fm=webp 800w,
-                    https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&q=80&fm=webp 1200w,
-                    https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=80&fm=webp 1600w"
-            sizes="(max-width: 900px) 100vw, 50vw"
-            type="image/webp"
-          />
-          <img
-            src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&q=80"
-            alt="Concert en plein air à Villa Nova"
-            loading="eager"
-            width="1200"
-            height="800"
-            class="hero-img"
-          />
-        </picture>
-      </div>
-    </section>
+    <section class="hero" aria-label="Présentation de Villa Nova">
+
+  <!-- PANEL GAUCHE — Texte -->
+  <div class="hero-left">
+    <p class="hero-tag">Votre agenda culturel local</p>
+    <h1 class="hero-title">La culture<br />à portée<br />de clic.</h1>
+    <p class="hero-sub">Concerts, expos, théâtre, cinéma — tous les événements de Villa Nova réunis en un seul endroit.</p>
+    <div class="hero-actions">
+      <a href="#evenements" class="btn btn-primary">Explorer l'agenda</a>
+      <a href="#" class="btn btn-ghost"><span class="btn-play" aria-hidden="true">▶</span> Découvrir les lieux</a>
+    </div>
+    <button class="hero-play-btn" id="hero-play-btn" aria-label="Lancer la vidéo" aria-pressed="false">
+      <span class="play-icon" aria-hidden="true">▶</span>
+      <span class="play-label">Voir la vidéo</span>
+    </button>
+  </div>
+
+  <!-- PANEL DROIT — Vidéo -->
+  <div class="hero-right">
+    <video
+      class="hero-video"
+      poster="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900&q=80"
+      preload="metadata"
+      controls
+      muted
+      loop
+      playsinline
+      aria-label="Vidéo de présentation de Villa Nova"
+    >
+      <source src="videos/ville.webm" type="video/webm" />
+      <source src="videos/ville.mp4" type="video/mp4" />
+      <track kind="captions" src="videos/ville-captions.vtt" srclang="fr" label="Français" />
+      <p>Votre navigateur ne supporte pas la lecture vidéo.
+        <a href="videos/ville.mp4">Télécharger la vidéo</a>.
+      </p>
+    </video>
+  </div>
+
+</section>
 
     <!-- BARRE DE RECHERCHE -->
     <section class="search-bar" aria-label="Recherche d'événements">
@@ -181,5 +190,29 @@
   </footer>
 
   <script src="events.js"></script>
+
+  <script>
+    // Bouton play/pause vidéo hero — WCAG 2.1 : l'utilisateur contrôle la lecture
+    const playBtn = document.getElementById('hero-play-btn');
+    const heroVideo = document.querySelector('.hero-video');
+    if (playBtn && heroVideo) {
+      playBtn.addEventListener('click', () => {
+        if (heroVideo.paused) {
+          heroVideo.play();
+          playBtn.setAttribute('aria-pressed', 'true');
+          playBtn.querySelector('.play-icon').textContent = '⏸';
+          playBtn.querySelector('.play-label').textContent = 'Mettre en pause';
+          playBtn.setAttribute('aria-label', 'Mettre en pause la vidéo');
+        } else {
+          heroVideo.pause();
+          playBtn.setAttribute('aria-pressed', 'false');
+          playBtn.querySelector('.play-icon').textContent = '▶';
+          playBtn.querySelector('.play-label').textContent = 'Voir la vidéo';
+          playBtn.setAttribute('aria-label', 'Lancer la vidéo');
+        }
+      });
+    }
+  </script>
+
 </body>
 </html>
