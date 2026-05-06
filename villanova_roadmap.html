@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VillaNova — Feuille de route</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f5f3;
+    color: #1a1a18;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: #1a1a18;
+  }
+  .subtitle { font-size: 14px; color: #666; margin-bottom: 1.5rem; }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .prog-label { font-size: 12px; color: #666; }
+  .reset-btn {
+    font-size: 12px;
+    color: #666;
+    border: 0.5px solid #ccc;
+    background: transparent;
+    padding: 4px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: #eee; }
+  .progress-bar-bg {
+    height: 6px;
+    background: #ddd;
+    border-radius: 3px;
+    margin-bottom: 1.5rem;
+  }
+  .progress-bar-fill {
+    height: 6px;
+    background: #1D9E75;
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+  .section {
+    margin-bottom: 10px;
+    border: 0.5px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    background: #f5f5f3;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .section-header:hover { background: #ececea; }
+  .section-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .section-title { font-size: 13px; font-weight: 500; color: #1a1a18; flex: 1; }
+  .section-count { font-size: 11px; color: #888; }
+  .chevron { font-size: 10px; color: #aaa; transition: transform 0.2s; }
+  .chevron.open { transform: rotate(90deg); }
+  .items { display: none; }
+  .items.open { display: block; }
+  .item {
+    display: flex;
+    align-items: flex-start;
+    padding: 8px 14px;
+    border-top: 0.5px solid #eee;
+  }
+  .item label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    width: 100%;
+  }
+  .item input[type=checkbox] {
+    margin-top: 2px;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: #1D9E75;
+    width: 14px;
+    height: 14px;
+  }
+  .item-text {
+    font-size: 13px;
+    color: #1a1a18;
+    line-height: 1.5;
+  }
+  .item-text.done {
+    color: #aaa;
+    text-decoration: line-through;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>VillaNova — Feuille de route</h1>
+  <p class="subtitle">Coche chaque tâche au fur et à mesure. Ta progression est sauvegardée automatiquement.</p>
+
+  <div class="top-bar">
+    <span class="prog-label" id="prog-label">0 / 0 tâches complétées</span>
+    <button class="reset-btn" onclick="resetAll()">Tout réinitialiser</button>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="prog-fill" style="width:0%"></div>
+  </div>
+
+  <div id="sections"></div>
+</div>
+
+<script>
+const sections = [
+  {
+    title: "Design & Charte graphique",
+    color: "#378ADD",
+    items: [
+      "Faire une veille graphique (Behance, Dribbble, Awwwards)",
+      "Créer un moodboard de 5 éléments minimum",
+      "Définir la palette de couleurs : couleur principale, secondaire, neutre",
+      "Choisir les typographies titres et textes (veille typographies web accessibles)",
+      "Vérifier que les typographies respectent les critères WCAG (lisibilité, contraste)",
+      "Vérifier la compatibilité des polices avec la validation W3C",
+      "Privilégier les polices système ou Google Fonts optimisées",
+      "Définir le style des boutons et composants",
+      "Définir l'iconographie",
+      "Créer la maquette de la page d'accueil (liste des événements) — soignée et professionnelle",
+      "Créer la maquette de la fiche détaillée d'un événement",
+      "Définir les styles / composants dans Figma (couleurs, textes, composants réutilisables)",
+      "Créer les liens de prototypage entre les pages dans Figma",
+    ]
+  },
+  {
+    title: "Structure HTML sémantique",
+    color: "#1D9E75",
+    items: [
+      "Analyser la maquette pour identifier les grandes zones (header, nav, main, aside, footer…)",
+      "Coder la page d'accueil en HTML avec les balises sémantiques appropriées",
+      "Coder la fiche détaillée en HTML avec les balises sémantiques appropriées",
+      "Utiliser <header>, <nav>, <main>, <section>, <article>, <aside>, <footer>",
+      "Respecter la hiérarchie des titres : un seul <h1>, puis <h2>, <h3>…",
+      "Valider les pages HTML sur le validateur W3C",
+    ]
+  },
+  {
+    title: "Éco-conception — Images",
+    color: "#0F6E56",
+    items: [
+      "Utiliser la balise <picture> pour servir différentes tailles selon l'écran",
+      "Implémenter le lazy loading : loading=\"lazy\" sur chaque image",
+      "Choisir un format moderne et léger : WebP ou AVIF (éviter JPG/PNG lourds)",
+      "Optimiser le poids des images (ex : TinyPNG, Squoosh)",
+      "Ajouter un attribut alt descriptif sur chaque image",
+      "Spécifier width et height pour éviter les décalages de mise en page (CLS)",
+    ]
+  },
+  {
+    title: "Éco-conception — Vidéos",
+    color: "#085041",
+    items: [
+      "Désactiver l'autoplay (l'utilisateur doit choisir de lancer la vidéo)",
+      "Ajouter une image de prévisualisation : attribut poster",
+      "Charger seulement les métadonnées : preload=\"metadata\"",
+      "Proposer plusieurs formats vidéo (mp4, webm…) pour la compatibilité",
+      "Assurer l'accessibilité de la vidéo (sous-titres, transcription)",
+    ]
+  },
+  {
+    title: "Stylisation SASS",
+    color: "#7F77DD",
+    items: [
+      "Créer le fichier style.scss",
+      "Installer un compilateur SASS (ex : extension Live Sass Compiler dans VS Code)",
+      "Compiler le SASS en CSS et lier le fichier CSS généré aux fichiers HTML",
+      "Définir les variables SASS : couleurs, espacements, breakpoints",
+      "Créer 2 à 3 mixins simples pour les patterns répétitifs",
+      "Intégrer la palette de couleurs de la charte graphique VilleNova",
+      "Intégrer les typographies de la charte graphique",
+      "Styliser les boutons : border-radius, padding, effets hover et focus",
+      "Définir des espacements cohérents sur toutes les pages",
+      "Commenter le code SASS pour le rendre lisible et maintenable",
+    ]
+  },
+  {
+    title: "Responsive — Mobile First",
+    color: "#534AB7",
+    items: [
+      "Écrire d'abord le style de base pour mobile (approche Mobile First)",
+      "Créer des mixins pour gérer les breakpoints de manière cohérente",
+      "Ajouter progressivement les styles pour tablette, desktop et large screens",
+      "Utiliser uniquement des unités relatives (rem, %, vw, em…)",
+      "Tester régulièrement sur différentes tailles d'écran",
+    ]
+  },
+  {
+    title: "Layout — Flexbox & Grid",
+    color: "#3C3489",
+    items: [
+      "Utiliser Flexbox pour les alignements en une dimension",
+      "Utiliser CSS Grid pour les layouts bidimensionnels",
+      "Appliquer les layouts à la liste d'événements et à la fiche détaillée",
+    ]
+  },
+  {
+    title: "Typographie & Accessibilité CSS",
+    color: "#AFA9EC",
+    items: [
+      "Importer les typographies web de manière optimisée (ex : font-display: swap)",
+      "Définir des tailles de police fluides qui s'adaptent à l'écran",
+      "Assurer un line-height confortable (minimum 1.5 recommandé)",
+      "Vérifier les contrastes de couleurs avec WebAIM Contrast Checker",
+      "Respecter les normes WCAG : tailles minimales de police et ratios de contraste",
+    ]
+  },
+  {
+    title: "Validation & Qualité du code",
+    color: "#888780",
+    items: [
+      "Valider le CSS sur https://jigsaw.w3.org/css-validator/",
+      "Tester sur plusieurs navigateurs : Chrome, Firefox, Safari",
+      "Vérifier la cohérence visuelle avec les maquettes",
+      "Regrouper les sélecteurs similaires dans le SASS",
+      "S'assurer que tous les états interactifs sont stylisés : hover, focus, active",
+    ]
+  },
+  {
+    title: "Accessibilité — Base (avant JavaScript)",
+    color: "#BA7517",
+    items: [
+      "Tester la navigation uniquement au clavier (Tab, Shift+Tab, Enter, Espace)",
+      "Vérifier que le focus est toujours clairement visible sur les éléments interactifs",
+      "Vérifier que chaque champ de formulaire a un <label> associé ou un aria-label",
+      "Utiliser des textes de boutons descriptifs (pas 'Cliquez ici', mais 'Filtrer par concert'…)",
+    ]
+  },
+  {
+    title: "JavaScript — Connexion API OpenAgenda",
+    color: "#EF9F27",
+    items: [
+      "Lire la documentation officielle de l'API OpenAgenda",
+      "Identifier l'URL de l'endpoint pour récupérer la liste des événements",
+      "Tester l'API via Postman ou directement dans le navigateur",
+      "Analyser la structure JSON retournée (titre, date, lieu, image, catégorie…)",
+      "Récupérer les événements avec fetch et async/await",
+      "Afficher dynamiquement les événements avec createElement() et appendChild() (éviter innerHTML brut pour prévenir les failles XSS)",
+    ]
+  },
+  {
+    title: "JavaScript — Navigation vers la fiche",
+    color: "#994E00",
+    items: [
+      "Rendre chaque carte d'événement cliquable",
+      "Écouter les clics sur les cartes d'événements",
+      "Récupérer l'ID ou les données de l'événement cliqué",
+      "Rediriger vers event-detail.html?id=123 (passer l'ID dans l'URL)",
+      "Sur la fiche : récupérer l'ID depuis l'URL avec URLSearchParams",
+      "Appeler l'API pour récupérer les données complètes de cet événement",
+      "Afficher tous les détails : titre, description, image, date, lieu, horaires, tarifs",
+      "Ajouter un bouton 'Retour à la liste' pour revenir à la page d'accueil",
+    ]
+  },
+  {
+    title: "Accessibilité WCAG AA — Interactions JavaScript",
+    color: "#633806",
+    items: [
+      "Annoncer les changements de contenu aux lecteurs d'écran avec aria-live",
+      "Gérer le déplacement du focus clavier lors des interactions dynamiques",
+      "Utiliser aria-pressed pour indiquer qu'un bouton de filtre est actif",
+      "Utiliser aria-busy pour indiquer qu'un contenu est en cours de chargement",
+      "Écrire des messages d'erreur clairs, utiles et accessibles",
+    ]
+  },
+  {
+    title: "Projet runtrackJs — Formulaire connexion",
+    color: "#D85A30",
+    items: [
+      "Créer la structure de dossiers : runtrackJs/jour05/job01/",
+      "Créer le fichier connexion.html",
+      "Ajouter le champ Email",
+      "Ajouter le champ Mot de passe",
+      "Valider chaque champ de façon asynchrone",
+      "Afficher un message d'erreur spécifique sous chaque champ invalide",
+    ]
+  },
+  {
+    title: "Projet runtrackJs — Formulaire inscription",
+    color: "#99310A",
+    items: [
+      "Créer le fichier inscription.html",
+      "Ajouter les champs : Nom, Prénom, Email, Mot de passe, Adresse, Code postal",
+      "Faire une veille sur les sécurités front-end pour les formulaires (XSS, format email, robustesse MDP…)",
+      "Mot de passe : minimum 8 caractères, 1 lettre, 1 chiffre, 1 caractère spécial",
+      "Valider chaque champ de façon asynchrone",
+      "Afficher un message d'erreur spécifique sous chaque champ invalide",
+    ]
+  },
+  {
+    title: "Rendu & GitHub",
+    color: "#2C2C2A",
+    items: [
+      "Créer le repository GitHub : github.com/prenom-nom/runtrackJs",
+      "Mettre le repository en PUBLIC",
+      "Envoyer les modifications régulièrement (commits dès qu'un job avance ou est terminé)",
+      "Ajouter des commentaires explicites dans tout le code",
+    ]
+  },
+];
+
+let checks = {};
+try { checks = JSON.parse(localStorage.getItem('vn_checks') || '{}'); } catch(e) {}
+
+function save() {
+  try { localStorage.setItem('vn_checks', JSON.stringify(checks)); } catch(e) {}
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  sections.forEach((s, si) => s.items.forEach((_, ii) => {
+    total++;
+    if (checks[si + '-' + ii]) done++;
+  }));
+  document.getElementById('prog-label').textContent = done + ' / ' + total + ' tâches complétées';
+  document.getElementById('prog-fill').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+}
+
+function resetAll() {
+  if (!confirm('Remettre toutes les cases à zéro ?')) return;
+  checks = {};
+  document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = false);
+  document.querySelectorAll('.item-text').forEach(t => t.classList.remove('done'));
+  document.querySelectorAll('.section-count').forEach((el, i) => {
+    el.textContent = '0/' + sections[i].items.length;
+  });
+  save();
+  updateProgress();
+}
+
+const container = document.getElementById('sections');
+sections.forEach((sec, si) => {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'section';
+
+  const doneInSec = sec.items.filter((_, ii) => checks[si + '-' + ii]).length;
+
+  const header = document.createElement('div');
+  header.className = 'section-header';
+  header.innerHTML = `
+    <span class="section-dot" style="background:${sec.color}"></span>
+    <span class="section-title">${sec.title}</span>
+    <span class="section-count">${doneInSec}/${sec.items.length}</span>
+    <span class="chevron">▶</span>
+  `;
+
+  const itemsDiv = document.createElement('div');
+  itemsDiv.className = 'items';
+
+  sec.items.forEach((text, ii) => {
+    const key = si + '-' + ii;
+    const row = document.createElement('div');
+    row.className = 'item';
+
+    const lbl = document.createElement('label');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !!checks[key];
+
+    const span = document.createElement('span');
+    span.className = 'item-text' + (cb.checked ? ' done' : '');
+    span.textContent = text;
+
+    cb.addEventListener('change', () => {
+      checks[key] = cb.checked;
+      span.classList.toggle('done', cb.checked);
+      save();
+      updateProgress();
+      const cnt = sec.items.filter((_, i2) => checks[si + '-' + i2]).length;
+      header.querySelector('.section-count').textContent = cnt + '/' + sec.items.length;
+    });
+
+    lbl.appendChild(cb);
+    lbl.appendChild(span);
+    row.appendChild(lbl);
+    itemsDiv.appendChild(row);
+  });
+
+  header.addEventListener('click', () => {
+    const open = itemsDiv.classList.toggle('open');
+    header.querySelector('.chevron').classList.toggle('open', open);
+  });
+
+  wrapper.appendChild(header);
+  wrapper.appendChild(itemsDiv);
+  container.appendChild(wrapper);
+});
+
+updateProgress();
+</script>
+</body>
+</html>

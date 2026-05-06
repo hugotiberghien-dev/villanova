@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VilleNova — Concerts, expositions, théâtre, cinéma. Tous les événements culturels de votre ville réunis en un seul endroit." />
+  <title>VilleNova — Culture & Événements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lora:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <nav class="nav-inner">
+      <a href="index.html" class="nav-logo">Ville<span>Nova</span></a>
+      <ul class="nav-links">
+        <li><a href="#">Agenda</a></li>
+        <li><a href="#">Lieux</a></li>
+        <li><a href="#">Artistes</a></li>
+        <li><a href="#">À propos</a></li>
+      </ul>
+      <a href="#" class="btn btn-primary nav-cta">Publier un événement</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO 50/50 -->
+    <section class="hero">
+      <div class="hero-left">
+        <p class="hero-tag">Votre agenda culturel local</p>
+        <h1 class="hero-title">La culture<br />à portée<br />de clic.</h1>
+        <p class="hero-sub">Concerts, expos, théâtre, cinéma — tous les événements de VilleNova réunis en un seul endroit.</p>
+        <div class="hero-actions">
+          <a href="#evenements" class="btn btn-primary">Explorer l'agenda</a>
+          <a href="#" class="btn btn-ghost"><span class="btn-play" aria-hidden="true">▶</span> Découvrir les lieux</a>
+        </div>
+      </div>
+      <div class="hero-right" aria-hidden="true">
+        <picture>
+          <source
+            srcset="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=75&fm=webp 800w,
+                    https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&q=80&fm=webp 1200w,
+                    https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=80&fm=webp 1600w"
+            sizes="(max-width: 900px) 100vw, 50vw"
+            type="image/webp"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200&q=80"
+            alt="Concert en plein air à VilleNova"
+            loading="eager"
+            width="1200"
+            height="800"
+            class="hero-img"
+          />
+        </picture>
+      </div>
+    </section>
+
+    <!-- BARRE DE RECHERCHE -->
+    <section class="search-bar" aria-label="Recherche d'événements">
+      <form class="search-form" id="search-form" role="search">
+        <div class="search-field">
+          <label for="quoi">Quoi ?</label>
+          <input type="text" id="quoi" name="quoi" placeholder="Concert, expo, spectacle…" />
+        </div>
+        <div class="search-sep" aria-hidden="true"></div>
+        <div class="search-field">
+          <label for="date-du">Du</label>
+          <input type="date" id="date-du" name="date_du" />
+        </div>
+        <div class="search-sep" aria-hidden="true"></div>
+        <div class="search-field">
+          <label for="date-au">Au</label>
+          <input type="date" id="date-au" name="date_au" />
+        </div>
+        <button type="submit" class="btn btn-primary search-btn">Rechercher</button>
+      </form>
+    </section>
+
+    <!-- FILTRES PILLS -->
+    <section class="filters" aria-label="Filtres par catégorie">
+      <div class="container">
+        <ul class="filter-pills" id="filter-pills" role="list">
+          <li><button class="pill active" aria-pressed="true">Tous</button></li>
+          <li><button class="pill" aria-pressed="false">Concerts</button></li>
+          <li><button class="pill" aria-pressed="false">Expositions</button></li>
+          <li><button class="pill" aria-pressed="false">Théâtre</button></li>
+          <li><button class="pill" aria-pressed="false">Cinéma</button></li>
+          <li><button class="pill pill-free" aria-pressed="false">Gratuit</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- À LA UNE -->
+    <section class="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <h2 class="section-title" id="featured-title">À la une</h2>
+        <article class="featured-card">
+          <div class="featured-img-wrap">
+            <picture>
+              <source
+                srcset="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&q=75&fm=webp 600w,
+                        https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=900&q=80&fm=webp 900w"
+                sizes="(max-width: 900px) 100vw, 55vw"
+                type="image/webp"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=900&q=80"
+                alt="Festival Nova Nuit"
+                loading="lazy"
+                width="900"
+                height="675"
+                class="featured-img"
+              />
+            </picture>
+            <span class="featured-badge">Gratuit</span>
+          </div>
+          <div class="featured-content">
+            <span class="event-tag">Concert</span>
+            <h3 class="featured-name">Nova Nuit — Festival de Musique Électronique</h3>
+            <p class="featured-meta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Vendredi 9 mai 2025 · 20h00 → 02h00
+            </p>
+            <p class="featured-meta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Parc des Lumières, VilleNova
+            </p>
+            <p class="featured-desc">Une nuit entière dédiée aux sons électroniques, techno et ambient dans un cadre naturel exceptionnel. Trois scènes, quinze artistes, zéro frontière musicale.</p>
+            <a href="event.html" class="btn btn-primary">Voir l'événement →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GRILLE ÉVÉNEMENTS -->
+    <section class="events" id="evenements" aria-labelledby="events-title">
+      <div class="container">
+        <h2 class="section-title" id="events-title">Prochains événements</h2>
+        <!-- WCAG : région aria-live pour annoncer les résultats de chargement -->
+        <p id="events-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+        <div
+          class="events-grid"
+          id="events-grid"
+          role="list"
+          aria-live="polite"
+          aria-label="Liste des événements"
+        >
+          <!-- Les événements sont chargés dynamiquement par events.js -->
+        </div>        <div class="events-more">
+          <button id="load-more-btn" class="btn btn-outline" onclick="loadEvents({append:true})" style="display:none">Voir plus d'événements</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Ville<span>Nova</span></a>
+        <p>La plateforme culturelle de votre ville.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Liens secondaires">
+        <ul>
+          <li><a href="#">Agenda</a></li>
+          <li><a href="#">Lieux</a></li>
+          <li><a href="#">Artistes</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Mentions légales</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">© 2025 VilleNova. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="events.js"></script>
+</body>
+</html>
